@@ -9,7 +9,8 @@ settings:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "6.0"
-    DEVELOPMENT_TEAM: "ACTN9LPR35"
+    # The certificate's team ID (OU), not the ID in parentheses at the end of its name.
+    DEVELOPMENT_TEAM: "N66K6UABPD"
     CODE_SIGN_STYLE: Automatic
     GENERATE_INFOPLIST_FILE: YES
     INFOPLIST_KEY_NSHealthShareUsageDescription: "Fitie는 걸음·운동·수면 등 건강 데이터를 읽어 습관 달성을 자동으로 확인합니다."
@@ -34,6 +35,10 @@ targets:
     dependencies:
       - target: FitieWidgets
         embed: true
+    # Shared scheme. Declared here so `xcodegen generate` keeps the tests wired in.
+    scheme:
+      testTargets:
+        - FitieTests
   FitieWidgets:
     type: app-extension
     platform: iOS
